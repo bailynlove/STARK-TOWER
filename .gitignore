@@ -1,0 +1,49 @@
+# Sensitive
+.env
+*.db
+*.db-shm
+*.db-wal
+gateway_state.json
+channel_directory.json
+.clean_shutdown
+state.db*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Cache / logs
+logs/
+*.log
+heimdall/cache/prefetch/*.json
+heimdall/cache/prefetch/*.md
+heimdall/cache/*.md
+
+# Memory
+memory/
+memories/
+
+# Sessions
+sessions/
+
+# Large files
+*.zip
+*.jpg
+*.pdf
+mcodea-*
+*.png
+
+# Screenshots
+assets/screenshots/
+
+# Node
+node_modules/

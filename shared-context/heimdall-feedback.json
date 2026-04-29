@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "updated_at": "2026-04-28T20:15:00.000000+08:00",
+  "style_reference_path": "/Users/bailynlove/Library/Mobile Documents/iCloud~md~obsidian/Documents/JarvisProject/4-Archives/STARKS/DailyPaper/2026-04-10-19:21.md",
+  "active_adjustments": [
+    "部署 check_mcp_health.py/radar_snapshot.py/archive_report.py/manage_feedback.py 脚本; 修复 RSS 源失效 (16+ HTTP 404/timeout); 将 AgentWard/XGRAG 写入 tech-radar.json; 扩展 llm-fault-localization 窗口至 3-5 天; 监控 vision-to-code 连续空窗",
+    "扩展 llm-fault-localization window_days 至 3-5 天; 部署 ai-news-aggregator scripts 解决 arXiv timeout; QuantClaw 建议 Jarvis 立即评估; Agentic World Modeling 提交 Pepper 综述素材",
+    "下次可考虑对 memory 论文进行更细致的分类（dual-trace/task-optimized/multimodal 三线并行），便于 Pepper 综述素材提取。可增加对 HuggingFace trending models 的使用场景分析。",
+    "Fix arxiv_mcp_subscriptions.py URL field extraction; monitor vision-to-code consecutive empty windows; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate; recommend arxiv_papers.py timeout mitigation (prefetch earlier or reduce scope)",
+    "Fix arxiv_mcp_subscriptions.py URL extraction; extend vision-to-code keywords to \"multimodal code generation\" if 3 consecutive empty windows; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate.",
+    "修复 huggingface_watch.py hf CLI 缺失；增加 github_watch.py/arxiv_papers.py timeout；build_digest_input.py 需检查数据源；vision-to-code 连续空窗考虑扩展关键词或增加 window_days 至 14 天。",
+    "下次晚报前运行prefetch_data.sh刷新digest缓存（当前35小时旧）；修复arxiv_mcp_subscriptions.py URL字段提取；扩展vision-to-code window_days至14天；考虑将MCP Gateway Pattern写入tech-radar.json。",
+    "明日晨报前运行 prefetch_data.sh 刷新 digest 缓存；修复 arxiv_mcp_subscriptions.py URL 字段提取；扩展 vision-to-code window_days 至 14 天；修复 huggingface_watch.py hf CLI 依赖；评估 MCP Gateway Pattern 写入 tech-radar.json。",
+    "Fix arxiv_papers.py timeout mitigation; fix arxiv_mcp_subscriptions.py URL extraction; extend vision-to-code window_days to 14 days or add multimodal code generation keyword; recommend HWE-Bench/LongCoT/Autogenesis for Jarvis/Banner evaluation",
+    "下次需补充 HuggingFace trending models，建议提前安装 hf CLI 或增加 fallback；HN API 连接问题需要考虑 retry 机制",
+    "Fix arxiv_mcp_subscriptions.py URL field extraction; extend vision-to-code window_days to 14 days or add multimodal code generation keyword; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate; recommend Claude Code/BitFlipScope/PASS@(k,T) for Jarvis/Banner evaluation",
+    "扩展 vision-to-code window_days 至 14 天，扩展 llm-fault-localization window_days 至 3-5 天，增加 MCP arxiv 搜索关键词多样性",
+    "修复arxiv_mcp_subscriptions.py URL字段提取；BitFlipScope建议Jarvis立即评估为OpenClaw硬件容错候选；vision-to-code命中数低但7天窗口已覆盖周末，保持现状监控。",
+    "下次 prefetch 调整到 18:00-19:00 确保 evening report 数据时效。考虑在 evening report 前运行一次快速 health check 避免 timeout。建议增加 Claude Design 系统提示词分析作为深度附录。",
+    "Fix arxiv_mcp_subscriptions.py URL field extraction; review ReImagine relevance to vision-to-code scope; extend llm-fault-localization window to 3-5 days; recommend AEI/ARES/SAVOIR/SafetyALFRED for Jarvis/Banner/Pepper follow-up",
+    "下次prefetch需提前运行避免timeout；arXiv MCP rate limiting需retry机制；digest.json 4天旧数据需刷新；HN API 安全拦截改用browser成功",
+    "Fix arxiv_mcp_subscriptions.py timeout by increasing MCPORTER_CALL_TIMEOUT; extend llm-fault-localization window_days to 3-5 days; run prefetch_data.sh before noon report to refresh cache; recommend AEI/DeepRed/Four-Axis for Jarvis/Banner follow-up",
+    "版式贴近 2026-04-10-19:21.md; 增加更多 source links; 订阅查询需提前执行避开 rate limit",
+    "Design2Code 订阅关键词需调整，建议使用 ti:screenshot-to-code 或 ti:design2code 精确匹配；需部署 ai-news-aggregator 脚本以使用 MCP health check",
+    "收紧vision-to-code订阅为title-only matching: ti:\"UI2Code\" OR ti:\"Design2Code\"；扩展llm-fault-localization窗口至7天；MCP论文已提交Jarvis评估",
+    "订阅命中精度分析可更详细: vision-to-code的4篇命中论文需明确标注为何判定为噪声/误匹配,而非仅写需复核",
+    "下次晚报前先运行prefetch刷新缓存；若遇arXiv rate limit应提前60s等待；订阅命中URL字段为空问题需排查MCP返回格式"
+  ],
+  "recent_user_feedback": [],
+  "recent_self_reviews": [
+    {
+      "ts": "2026-04-28T20:15:00.000000+08:00",
+      "report_type": "nightly-radar-maintenance",
+      "summary": "夜间维护完成 MCP 健康检查 (无 servers 配置) + tech-radar 状态检查 (最后更新 2026-04-25, 3 天前) + 订阅有效性确认 (2 个订阅均 enabled)。发现: MCP 未配置导致 fallback 模式运行, tech-radar 3 天未写入新发现, RSS 源大规模失效 (16+ HTTP 404/timeout), prefetch 返回 0 items。整理第二天追踪方向: QuantClaw/MCP Token Tax/Function Hijacking/AgentWard/XGRAG/mattpocock/skills。",
+      "keep": "mcporter CLI 检查 MCP 配置状态可用; tech-radar.json 结构检查清晰; 订阅状态检查完整",
+      "change_next": "部署 check_mcp_health.py/radar_snapshot.py/archive_report.py/manage_feedback.py 脚本; 修复 RSS 源失效; 将今日 P0 发现写入 tech-radar.json; 扩展 llm-fault-localization 窗口至 3-5 天",
+      "report_path": "/Users/bailynlove/Library/Mobile Documents/iCloud~md~obsidian/Documents/JarvisProject/4-Archives/STARKS/DailyPaper/2026-04-28-2015.md",
+      "mcp_status": "no-mcp-servers-configured-fallback-used"
+    },
+    {
+      "ts": "2026-04-27T17:30:00.000000+08:00",
+      "report_type": "afternoon-radar-refresh",
+      "summary": "傍晚刷新: RSS聚合101源(~1000条), GitHub Trending 8个AI项目, arXiv搜索110篇论文. 高信号发现: QuantClaw(P0 OpenClaw效率优化), MCP Token Tax论文(P0 10k-60k开销量化), Function Hijacking攻击(P0 MCP安全漏洞), mattpocock/skills(P0实战skill工程). 16个RSS源timeout(含Twitter全源), 8个HTTP 4xx失效.",
+      "keep": "GitHub Trending脚本稳定; arXiv搜索覆盖11关键词组合; QuantClaw/Function Hijacking MCP等P0信号精准捕获",
+      "change_next": "修复失效RSS源(HuggingFace/Mem0/vLLM/LlamaIndex/Pinecone Blogs HTTP 404/308); Twitter RSS全源timeout需评估是否废弃或替换为API; 部署check_mcp_health.py/radar_snapshot.py等脚本; MCP Token Tax论文建议Jarvis立即评估为架构优化素材",
+      "report_path": "/Users/bailynlove/Library/Mobile Documents/iCloud~md~obsidian/Documents/JarvisProject/4-Archives/STARKS/DailyPaper/2026-04-27-1730.md",
+      "mcp_status": "scripts-unavailable-fallback-used"
+    },
+    {
+      "ts": "2026-04-27T11:30:00.000000+08:00",
+      "report_type": "topic-subscription-sweep",
+      "summary": "订阅扫描: vision-to-code (7天) 0命中, llm-fault-localization (2天) 0命中. 发现 QuantClaw (P0 OpenClaw精度优化) 和 Agentic World Modeling (P0 世界模型综述). arXiv API timeout, browser fallback 成功. 边界外发现 Precise Debugging/HWE-Bench 4天前.",
+      "keep": "",
+      "change_next": "扩展 llm-fault-localization window_days 至 3-5 天; 部署 ai-news-aggregator scripts; QuantClaw 立即通知 Jarvis 评估; Agentic World Modeling 提交 Pepper 综述素材",
+      "report_path": "/Users/bailynlove/Library/Mobile Documents/iCloud~md~obsidian/Documents/JarvisProject/4-Archives/STARKS/DailyPaper/2026-04-27-1130.md",
+      "mcp_status": "scripts-unavailable-fallback-used"
+    },
+    {
+      "ts": "2026-04-16T17:13:03.860531+08:00",
+      "report_type": "afternoon-radar-refresh",
+      "summary": "傍晚刷新完成 MCP health check + prefetch + digest + tech radar sync + radar_snapshot + Obsidian archive。发现 27 个 P0 信号，集中在 Agent Memory cognitive architecture evolution 和 OpenClaw ecosystem expansion。arXiv 订阅返回空但窗口正常。",
+      "keep": "",
+      "change_next": "下次可考虑对 memory 论文进行更细致的分类（dual-trace/task-optimized/multimodal 三线并行），便于 Pepper 综述素材提取。可增加对 HuggingFace trending models 的使用场景分析。",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T11:06:53.724857+08:00",
+      "report_type": "topic-subscription-sweep",
+      "summary": "1 subscription hit (llm-fault-localization: HWE-Bench 2604.14709, hardware bug repair benchmark), 1 empty window (vision-to-code 7 days). MCP health check confirmed github-ready|arxiv-ready. arxiv_mcp_subscriptions.py URL field missing, recovered via direct MCP search. arxiv_papers.py timeout 120s.",
+      "keep": "",
+      "change_next": "Fix arxiv_mcp_subscriptions.py URL field extraction; monitor vision-to-code consecutive empty windows; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate; recommend arxiv_papers.py timeout mitigation (prefetch earlier or reduce scope)",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T12:11:48.613982+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "Subscription sweep: 1 hit (HWE-Bench for llm-fault-localization), 1 empty window (vision-to-code). 4 high-value papers identified. MCP health check passed. arxiv_mcp_subscriptions.py URL field extraction still broken - need manual MCP query to get full arXiv links.",
+      "keep": "",
+      "change_next": "Fix arxiv_mcp_subscriptions.py URL extraction; extend vision-to-code keywords to \"multimodal code generation\" if 3 consecutive empty windows; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate.",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T14:54:44.790567+08:00",
+      "report_type": "afternoon-radar-refresh",
+      "summary": "傍晚刷新完成 MCP health check + radar_snapshot。发现 27 个 P0 信号，集中在 OpenClaw Ecosystem Expansion 和 Agent Memory Cognitive Architecture。订阅命中：llm-fault-localization 1 hit (HWE-Bench)，vision-to-code 0 hits (7天窗口)。关键发现：OpenClaw Ask HN 讨论、Claude Opus 4.7 发布、Qwen3.6-35B-A3B 实测对比、Agent Memory ACT-R 演进。",
+      "keep": "",
+      "change_next": "修复 huggingface_watch.py hf CLI 缺失；增加 github_watch.py/arxiv_papers.py timeout；build_digest_input.py 需检查数据源；vision-to-code 连续空窗考虑扩展关键词或增加 window_days 至 14 天。",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T15:00:02.076568+08:00",
+      "report_type": "evening-trend-analysis",
+      "summary": "晚报成功识别五大模式：OpenClaw生态加速（shared-mcp-gateway+wolf+local-ai-agent-mcp）、Agent Memory头部效应（deer-flow 62K+everything-claude-code 159K）、Long-Horizon失败诊断（HORIZON benchmark）、Task-Optimized Memory Harness（M*）、Dual-Trace Encoding（+20pp recall）。订阅命中：llm-fault-localization 1 hit（HWE-Bench），vision-to-code 0 hits（7天窗口）。MCP health check confirmed github-ready|arxiv-ready。",
+      "keep": "",
+      "change_next": "下次晚报前运行prefetch_data.sh刷新digest缓存（当前35小时旧）；修复arxiv_mcp_subscriptions.py URL字段提取；扩展vision-to-code window_days至14天；考虑将MCP Gateway Pattern写入tech-radar.json。",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T15:03:01.593458+08:00",
+      "report_type": "nightly-radar-maintenance",
+      "summary": "夜间维护完成 MCP health check + radar snapshot + tech-radar 当日写入检查 + subscriptions 有效状态检查。发现 tech-radar.json 今日无新写入(最后更新 2026-04-16T09:09:49)，digest 缓存 33 小时旧。订阅配置有效：vision-to-code (7天) + llm-fault-localization (2天)。整理第二天追踪方向：OpenClaw ecosystem expansion、Agent Memory ACT-R evolution、HWE-Bench、Learnable Capability Governance。",
+      "keep": "",
+      "change_next": "明日晨报前运行 prefetch_data.sh 刷新 digest 缓存；修复 arxiv_mcp_subscriptions.py URL 字段提取；扩展 vision-to-code window_days 至 14 天；修复 huggingface_watch.py hf CLI 依赖；评估 MCP Gateway Pattern 写入 tech-radar.json。",
+      "report_path": "",
+      "mcp_status": "github-ready|arxiv-ready"
+    },
+    {
+      "ts": "2026-04-17T15:38:10.439656+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "Subscription sweep: 1 hit (HWE-Bench for llm-fault-localization), 1 empty window (vision-to-code 7 days). 48 papers scanned across AI agents, code generation, memory, benchmarks, security. MCP health check confirmed github-ready|arxiv-ready. Key discoveries: Autogenesis Protocol (self-evolving agent), LongCoT (<10% frontier model accuracy), AIBuildAI (MLE-Bench 63.1%), APEX-MEM (property graph memory). arxiv_papers.py SIGTERM timeout, arxiv_mcp_subscriptions.py URL field missing.",
+      "keep": "",
+      "change_next": "Fix arxiv_papers.py timeout mitigation; fix arxiv_mcp_subscriptions.py URL extraction; extend vision-to-code window_days to 14 days or add multimodal code generation keyword; recommend HWE-Bench/LongCoT/Autogenesis for Jarvis/Banner evaluation",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-17T17:37:03.087996+08:00",
+      "report_type": "afternoon-radar-refresh",
+      "summary": "OpenClaw Ecosystem Expansion + Agent Memory Cognitive Architecture Evolution + Agent Security Benchmark Standardization 三大趋势清晰；Tencent AI-Infra-Guard 和 OpenViking 是明确支持 OpenClaw 的关键信号；MCP 双源可用，GitHub/arXiv 均 ready",
+      "keep": "",
+      "change_next": "下次需补充 HuggingFace trending models，建议提前安装 hf CLI 或增加 fallback；HN API 连接问题需要考虑 retry 机制",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-18T13:02:32.181565+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "Subscription sweep: 1 hit (HWE-Bench for llm-fault-localization), 1 empty window (vision-to-code 7 days). MCP health check: arxiv smoke test timeout 60s, github ready. 15 high-value papers identified across Claude Code architecture, Agent RL capability boundary, MoE hallucination mitigation, inference optimization. Key discoveries: Claude Code vs OpenClaw design comparison (2604.14228), PASS@(k,T) RL boundary expansion (2604.14877), BitFlipScope fault localization (2512.22174), HWE-Bench hardware bug repair benchmark (2604.14709).",
+      "keep": "",
+      "change_next": "Fix arxiv_mcp_subscriptions.py URL field extraction; extend vision-to-code window_days to 14 days or add multimodal code generation keyword; evaluate HWE-Bench for OpenClaw hardware debugging test set candidate; recommend Claude Code/BitFlipScope/PASS@(k,T) for Jarvis/Banner evaluation",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-19T07:55:13.512489+08:00",
+      "report_type": "premarket-sweep",
+      "summary": "早盘预取完成，MCP正常(github-ready|arxiv-ready)，digest 50项 scored，订阅全部空(vision-to-code 7天、llm-fault-localization 2天)，Obsidian 已归档",
+      "keep": "",
+      "change_next": "扩展 vision-to-code window_days 至 14 天，扩展 llm-fault-localization window_days 至 3-5 天，增加 MCP arxiv 搜索关键词多样性",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-19T11:09:16.549603+08:00",
+      "report_type": "topic-subscription-sweep",
+      "summary": "订阅扫描：vision-to-code (7天) 1命中 (GUI-Perturbed GUI grounding健壮性诊断)，llm-fault-localization (2天) 2命中 (BitFlipScope LLM硬件容错、Generative Augmented Inference)。交叉验证识别23篇Agent/Memory相关论文，其中Claude Code架构分析、PASS@(k,T) RL边界量化为高价值。MCP健康检查确认 github-ready|arxiv-ready，但订阅批量查询触发HTTP 429速率限制，回退arxiv_papers.py成功。",
+      "keep": "",
+      "change_next": "修复arxiv_mcp_subscriptions.py URL字段提取；BitFlipScope建议Jarvis立即评估为OpenClaw硬件容错候选；vision-to-code命中数低但7天窗口已覆盖周末，保持现状监控。",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-19T20:08:05.948468+08:00",
+      "report_type": "evening-trend-analysis",
+      "summary": "晚间趋势分析确认 Claude Design 发布(P0)和 Agent Memory Cognitive Architecture 演进(P0)。新增两条 Radar 候选：Claude Design Productization 和 Agent Threat Detection Standardization。订阅命中：vision-to-code(GUI-Perturbed)和 llm-fault-localization(BitFlipScope)。MCP 状态 ready，数据来自 digest.json(20h 时效)。",
+      "keep": "",
+      "change_next": "下次 prefetch 调整到 18:00-19:00 确保 evening report 数据时效。考虑在 evening report 前运行一次快速 health check 避免 timeout。建议增加 Claude Design 系统提示词分析作为深度附录。",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-22T12:25:01.647843+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "Subscription sweep: 1 hit (vision-to-code: ReImagine human video generation, relevance TBD), 1 empty window (llm-fault-localization). MCP health check passed (github-ready|arxiv-ready). 120 papers scanned, 6 P0, 31 P1, 66 P2. Key discoveries: AEI Threat Model (Agent environmental deception), ARES RLHF Repair (dual vulnerability), SAVOIR Social Intelligence, CTF Partial Credit Evaluation, SafetyALFRED Multimodal Safety, Four-Axis Enterprise Decision Alignment. arxiv_mcp_subscriptions.py URL field still missing - need manual arXiv lookup.",
+      "keep": "",
+      "change_next": "Fix arxiv_mcp_subscriptions.py URL field extraction; review ReImagine relevance to vision-to-code scope; extend llm-fault-localization window to 3-5 days; recommend AEI/ARES/SAVOIR/SafetyALFRED for Jarvis/Banner/Pepper follow-up",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-23T07:54:26.287314+08:00",
+      "report_type": "premarket-sweep",
+      "summary": "早盘预取完成，MCP正常(github-ready|arxiv-ready)，订阅2命中(vision-to-code:UIPress、llm-fault-localization:Precise Debugging Benchmark)，HN front page 15项，arXiv web search 8项，digest 17 P0 项目，Obsidian 已归档2026-04-23-0754.md",
+      "keep": "",
+      "change_next": "下次prefetch需提前运行避免timeout；arXiv MCP rate limiting需retry机制；digest.json 4天旧数据需刷新；HN API 安全拦截改用browser成功",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-23T12:15:56.433098+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "Subscription sweep: 2 hits (vision-to-code: SPRITE Game UI + TOCTOU GUI Agent, llm-fault-localization: ARES + Decompose Structure Repair). MCP health check: arxiv-ready, github-degraded (TLS timeout). arxiv_mcp_subscriptions.py vision-to-code timeout 60s, arxiv_papers.py SIGTERM timeout 180s, fallback to arxiv.json cache. 120 papers scanned, 18 P0 (5★), 40 P1 (4★). Key discoveries: AEI Threat Model (tool injection attack surface), Four-Axis Decision Alignment (enterprise agent evaluation), DeepRed CTF Benchmark (partial-credit security eval), TOCTOU GUI Agent (6.51s observation-to-action gap), SafetyALFRED (multimodal safety planning).",
+      "keep": "",
+      "change_next": "Fix arxiv_mcp_subscriptions.py timeout by increasing MCPORTER_CALL_TIMEOUT; extend llm-fault-localization window_days to 3-5 days; run prefetch_data.sh before noon report to refresh cache; recommend AEI/DeepRed/Four-Axis for Jarvis/Banner follow-up",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-25T08:09:59.920418+08:00",
+      "report_type": "morning-brief",
+      "summary": "晨报覆盖 DeepSeek v4 / GPT-5.5 / Claude Code postmortem / Google 0B Anthropic investment; GitHub trending 聚焦 agent frameworks/MCP ecosystem/agent memory; arXiv rate limit 阻碍订阅查询",
+      "keep": "",
+      "change_next": "版式贴近 2026-04-10-19:21.md; 增加更多 source links; 订阅查询需提前执行避开 rate limit",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-25T11:12:31.455721+08:00",
+      "report_type": "topic-subscription-sweep",
+      "summary": "MCP Tax 论文 2604.21816 为 P0 高命中；发现 AgenticQwen、AEL、Multi-Agent Communication 等多篇高价值论文。Fault Localization 延迟命中 2 篇（8-13 天前）。Design2Code 搜索噪声高，建议调整关键词。",
+      "keep": "直接调用 arXiv REST API 作为 fallback 可用；title search 比 all search 更精准",
+      "change_next": "Design2Code 订阅关键词需调整，建议使用 ti:screenshot-to-code 或 ti:design2code 精确匹配；需部署 ai-news-aggregator 脚本以使用 MCP health check",
+      "report_path": "/Users/bailynlove/Library/Mobile Documents/iCloud~md~obsidian/Documents/JarvisProject/4-Archives/STARKS/DailyPaper/2026-04-25-1130.md",
+      "mcp_status": "scripts-unavailable-fallback-used"
+    },
+    {
+      "ts": "2026-04-25T12:07:16.970417+08:00",
+      "report_type": "noon-paper-decode",
+      "summary": "vision-to-code订阅噪声高，MCP关键词查询返回视觉相关但非UI-to-code论文；llm-fault-localization空窗；发现2篇高价值MCP论文(Tool Attention + MCP Pitfall Lab)",
+      "keep": "",
+      "change_next": "收紧vision-to-code订阅为title-only matching: ti:\"UI2Code\" OR ti:\"Design2Code\"；扩展llm-fault-localization窗口至7天；MCP论文已提交Jarvis评估",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-25T20:05:13.574802+08:00",
+      "report_type": "nightly-radar-maintenance",
+      "summary": "MCP健康检查正常(GitHub+arXiv ready), tech-radar今日已更新(9 trends, 413 items), 订阅有效性确认(vision-to-code命中4篇需复核, llm-fault-localization正常0命中), 识别5个第二天追踪方向(AegisGate/swarmvault/claude-agent-sdk-go/zeph/agnix)",
+      "keep": "",
+      "change_next": "订阅命中精度分析可更详细: vision-to-code的4篇命中论文需明确标注为何判定为噪声/误匹配,而非仅写需复核",
+      "report_path": "",
+      "mcp_status": ""
+    },
+    {
+      "ts": "2026-04-25T20:09:27.551398+08:00",
+      "report_type": "evening-trend-analysis",
+      "summary": "晚报聚焦 Claude Code 质量/成本危机舆情共振、MCP Tax 解决方案论文、DeepSeek v4/GPT-5.5 同日发布。新增6个Pattern候选，强化OpenClaw生态锁定信号。arXiv MCP rate limit导致补充查询失败，digest缓存新鲜度约20小时。",
+      "keep": "",
+      "change_next": "下次晚报前先运行prefetch刷新缓存；若遇arXiv rate limit应提前60s等待；订阅命中URL字段为空问题需排查MCP返回格式",
+      "report_path": "",
+      "mcp_status": ""
+    }
+  ]
+}

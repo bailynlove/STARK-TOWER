@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "version": "1.0",
+    "lastUpdated": "2026-04-18T00:00:00Z",
+    "owner": "jarvis"
+  },
+  "linkageSchedule": {
+    "周日链路": {
+      "18:30": {
+        "actor": "FRIDAY",
+        "action": "产出周度宏观复盘",
+        "output": "宏观因子包 → shared-context/macro-factor-package.json"
+      },
+      "19:30": {
+        "actor": "EDITH",
+        "action": "引用FRIDAY宏观复盘做市场复盘",
+        "input": "读取 shared-context/macro-factor-package.json",
+        "output": "交易信号 → shared-context/trading-signals.json"
+      }
+    },
+    "每日链路": {
+      "07:50": {
+        "actor": "FRIDAY",
+        "action": "A股晨报",
+        "output": "宏观因子包"
+      },
+      "盘中": {
+        "actor": "EDITH",
+        "action": "每10分钟扫描A股，必须读取FRIDAY晨报宏观因子",
+        "input": "FRIDAY宏观因子包"
+      },
+      "22:00": {
+        "actor": "FRIDAY",
+        "action": "美股盘前宏观前瞻",
+        "output": "宏观因子包"
+      },
+      "盘中": {
+        "actor": "EDITH",
+        "action": "每30分钟扫描美股，必须读取FRIDAY盘前宏观因子",
+        "input": "FRIDAY宏观因子包"
+      }
+    }
+  },
+  "协作协议": {
+    "三态通信": {
+      "说明": "参考OpenClaw的request→confirmed→final→静默三态协议",
+      "FRIDAY_→_EDITH": "宏观因子包按final状态交付，附三态确认",
+      "EDITH_→_FRIDAY": "因子包引用请求按request状态发起，EDITH确认后进入confirmed，收到因子包后进入final"
+    },
+    "逆向学习": {
+      "周日复盘": "FRIDAY宏观判断 vs EDITH交易结果 → 验证宏观传导是否准确",
+      "错误沉淀": "判断错误的原因 → 写入.shared-context/macro learnings.json → promote到MEMORY.md"
+    }
+  },
+  "channel": "1494960894319267982",
+  "description": "FRIDAY与EDITH的协作讨论频道，也是宏观→交易链路的消息通道"
+}

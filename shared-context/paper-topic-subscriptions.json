@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "updated_at": "2026-04-10T00:00:00+08:00",
+  "default_window_days": 2,
+  "subscriptions": [
+    {
+      "id": "vision-to-code",
+      "label": "vision to code",
+      "enabled": true,
+      "source": "arxiv",
+      "window_days": 7,
+      "limit": 10,
+      "query": "(all:UI2Code OR all:Design2Code OR all:\"image to code\")",
+      "categories": [
+        "cs.SE",
+        "cs.CV",
+        "cs.AI"
+      ],
+      "delivery_slot": "noon",
+      "owner": "bailynlove",
+      "notes": "Keywords updated 2026-04-14: removed noisy terms (vision to code, screenshot to code, frontend generation, web page generation). Kept precise terms: UI2Code, Design2Code, image to code (quoted). Window extended to 7 days to cover weekends. Tested: UI2Code=5 papers (0% noise), Design2Code=5 papers (0% noise), image to code=10 papers (relevant)."
+    },
+    {
+      "id": "llm-fault-localization",
+      "label": "llm on fault localization",
+      "enabled": true,
+      "source": "arxiv",
+      "window_days": 2,
+      "limit": 6,
+      "query": "(all:\"fault localization\" AND (all:LLM OR all:\"large language model\" OR all:\"language model\"))",
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "delivery_slot": "noon",
+      "owner": "bailynlove"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "version": "2.0",
+    "lastUpdated": "2026-04-18T00:00:00Z",
+    "owner": "friday"
+  },
+  "protocol": {
+    "name": "宏观因子包协议",
+    "description": "FRIDAY（首席经济学家）向 EDITH（交易蜘蛛）提供结构化宏观因子包的标准格式",
+    "三态通信": {
+      "request": "EDITH 请求宏观因子包，说明关注标的和方向",
+      "confirmed": "FRIDAY 确认收到请求，准备生成因子包",
+      "final": "FRIDAY 输出完整因子包，EDITH 确认收到"
+    }
+  },
+  "factorPackageFormat": {
+    "L1_宏观层": {
+      "fields": ["美元指数", "美联储政策", "原油", "黄金", "地缘事件"],
+      "data要求": "每个字段标注具体数值、变化幅度、来源、时间"
+    },
+    "L2_传导层": {
+      "fields": ["通胀逻辑", "避险情绪", "流动性预期"],
+      "data要求": "明确是主导还是次要因素"
+    },
+    "L3_国内层": {
+      "fields": ["A股政策面", "港股流动性", "人民币汇率"],
+      "data要求": "重点关注对A股/港股的影响"
+    },
+    "L4_市场层": {
+      "fields": ["A股整体方向", "港股整体方向", "美股整体方向"],
+      "data要求": "每个方向标注：多头/中性/空头 + 置信度"
+    },
+    "反面论据": {
+      "required": true,
+      "description": "如果宏观判断错了，最可能的原因是什么"
+    },
+    "风险提示": {
+      "required": true,
+      "description": "需要关注的宏观尾部风险"
+    }
+  },
+  "cronSchedule": {
+    "A股晨报": "07:50",
+    "午间更新": "12:30",
+    "财经晚报": "18:00",
+    "美股盘前": "22:00",
+    "美股收盘复盘": "次日05:20",
+    "周度宏观复盘": "周日18:30"
+  },
+  "链路规则": {
+    "FRIDAY_先于_EDITH": ["周日18:30 FRIDAY周度宏观复盘", "周日19:30 EDITH市场复盘"],
+    "EDITH_必须读取_FRIDAY": ["A股盘中分析前读取FRIDAY晨报", "美股盘中分析前读取FRIDAY盘前展望"]
+  },
+  "共享存储": {
+    "path": "../shared-context/macro-factor-package.json",
+    "EDITH读取路径": "../shared-context/macro-factor-package.json",
+    "FRIDAY写入路径": "../shared-context/macro-factor-package.json"
+  }
+}

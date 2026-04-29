@@ -1,0 +1,106 @@
+{
+  "last_updated": "2026-04-15T00:51:00Z",
+  "session": "discord-thread-1493613009371791463",
+  "changes": [
+    {
+      "date": "2026-04-14",
+      "issue": "vision-to-code订阅多日无命中",
+      "resolution": "关键词优化为: UI2Code, Design2Code, 'image to code' (带引号), 去除噪声词 frontend generation/web page generation",
+      "status": "resolved"
+    },
+    {
+      "date": "2026-04-14",
+      "issue": "digest.json缓存17+小时导致新鲜度受限",
+      "resolution": "digest.json是所有数据源的聚合缓存，由prefetch_data.sh生成。运行bash scripts/prefetch_data.sh刷新缓存",
+      "status": "resolved"
+    },
+    {
+      "date": "2026-04-14",
+      "issue": "OceanBase sentinel能力缺口 - 缺少54平台热榜/HN/X热点/GitHub Trending",
+      "resolution": "创建三个新脚本: hn_watch.py (HN API直接调用), platform_hotlists.py (RSSHub多实例), x_hotspots.py (五篮子配额)",
+      "status": "resolved",
+      "notes": "RSSHub公共实例不稳定(503/403/404)，建议部署自建实例或使用微博知乎官方API"
+    },
+    {
+      "date": "2026-04-15",
+      "issue": "HN/HuggingFace条目评分低导致不入选digest",
+      "resolution": "添加published_at字段、downloads/likes加分、HN score加分，并添加多样性配额确保每个kind都有入选",
+      "status": "resolved",
+      "final_quota": "github=20, arxiv=10, hf_model=5, hf_paper=5, hackernews=5, rss=5"
+    }
+  ],
+  "new_scripts": [
+    {
+      "name": "hn_watch.py",
+      "path": "scripts/hn_watch.py",
+      "description": "HackerNews抓取 - 直接调用HN API获取top/best/new stories，支持AI关键词过滤",
+      "data_source": "https://hacker-news.firebaseio.com/v0/",
+      "verified": true,
+      "features": ["kind=hackernews", "published_at ISO", "score/upvotes bonus"]
+    },
+    {
+      "name": "platform_hotlists.py",
+      "path": "scripts/platform_hotlists.py",
+      "description": "平台热榜聚合 - 抓取微博热搜/知乎热榜/B站热门/抖音热点等16+平台",
+      "data_source": "RSSHub多实例轮询(rsshub.rssforever.com, rsshub.app, hub.rat.dev)",
+      "verified": false,
+      "limitation": "RSSHub公共实例不稳定，建议部署自建实例"
+    },
+    {
+      "name": "x_hotspots.py",
+      "path": "scripts/x_hotspots.py",
+      "description": "X/Twitter热点雷达 - 五篮子配额系统，AI/科技≤40%，支持高影响力账户RSS",
+      "data_source": "RSSHub twitter/search + twitter/user endpoints",
+      "verified": false,
+      "limitation": "同RSSHub稳定性问题"
+    }
+  ],
+  "updated_scripts": [
+    {
+      "name": "prefetch_data.sh",
+      "changes": "添加HN为核心数据源，platforms/x_hotspots作为可选补充（RSS不稳定）"
+    },
+    {
+      "name": "build_digest_input.py",
+      "changes": "支持新参数、添加HuggingFace/HN评分加分、添加多样性配额系统"
+    },
+    {
+      "name": "huggingface_watch.py",
+      "changes": "输出统一items格式而非models/papers分开"
+    },
+    {
+      "name": "hn_watch.py",
+      "changes": "添加kind=hackernews、published_at ISO转换"
+    },
+    {
+      "name": "scoring.json",
+      "changes": "添加hackernews/huggingface_model/huggingface_paper权重"
+    }
+  ],
+  "memory_updates": [
+    {
+      "key": "heimdall_platform_hotlists_pattern",
+      "content": "Platform hotlist sources via RSSHub with backup instances. HN via direct API."
+    }
+  ],
+  "digest_quota_system": {
+    "github": 20,
+    "arxiv": 10,
+    "huggingface_model": 5,
+    "huggingface_paper": 5,
+    "hackernews": 5,
+    "rss": 5
+  },
+  "pending_issues": [
+    {
+      "issue": "RSSHub公共实例不稳定",
+      "suggestion": "部署自建RSSHub实例或使用微博/知乎官方API替代",
+      "priority": "P2"
+    },
+    {
+      "issue": "表格格式使用||而非|",
+      "suggestion": "检查晨报模板确保使用单|分隔符",
+      "priority": "P1"
+    }
+  ]
+}

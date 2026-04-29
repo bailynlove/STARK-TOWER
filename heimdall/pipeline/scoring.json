@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "star_thresholds": {
+    "5": 8.5,
+    "4": 6.5,
+    "3": 4.5,
+    "2": 2.5,
+    "1": 0
+  },
+  "source_weights": {
+    "github": 1.6,
+    "arxiv": 1.5,
+    "rss": 1.1,
+    "hackernews": 1.3,
+    "huggingface_model": 1.4,
+    "huggingface_paper": 1.5,
+    "hotlist": 1.0,
+    "x_hotspot": 1.0
+  },
+  "category_weights": {
+    "company": 1.0,
+    "papers": 1.4,
+    "community": 1.0,
+    "newsletter": 0.9,
+    "github": 1.3,
+    "reddit": 0.8,
+    "hn": 1.0
+  },
+  "keyword_boosts": {
+    "agent": 0.8,
+    "agents": 0.8,
+    "mcp": 1.2,
+    "memory": 1.0,
+    "browser": 0.7,
+    "design2code": 1.3,
+    "screenshot-to-code": 1.3,
+    "vision to code": 1.3,
+    "fault localization": 1.4,
+    "bug localization": 1.2,
+    "code graph": 1.0,
+    "eval": 0.9,
+    "benchmark": 0.8,
+    "runtime": 0.7,
+    "tool use": 0.8,
+    "openclaw": 1.5,
+    "codex": 1.1,
+    "claude": 1.0,
+    "long context": 0.7
+  },
+  "radar_min_stars": 4,
+  "notes": [
+    "Heimdall should use stars for user-facing reports and P0/P1/P2 for action urgency.",
+    "An item can be 5 stars but still P2 if it is strategically important but not urgent."
+  ]
+}
